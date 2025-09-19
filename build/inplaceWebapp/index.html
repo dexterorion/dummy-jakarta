@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Working Example - No CDI</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 40px; }
+        h1 { color: #333; }
+        .link { display: inline-block; margin: 10px 0; padding: 10px 15px; background: #28a745; color: white; text-decoration: none; border-radius: 5px; }
+        .link:hover { background: #218838; }
+        .code { background: #f8f9fa; padding: 15px; border-radius: 5px; font-family: monospace; margin: 10px 0; }
+    </style>
+</head>
+<body>
+    <h1>Working Example - No CDI Required</h1>
+    <p>This example completely bypasses CDI and uses manual dependency injection instead.</p>
+    
+    <h2>Test Both Servlet and REST:</h2>
+    <a href="/servlet" class="link">Test Servlet (/servlet)</a>
+    <a href="/servlet?name=Developer" class="link">Test Servlet with Name</a>
+    <a href="/api/test" class="link">Test REST API (/api/test)</a>
+    <a href="/api/test?name=Developer" class="link">Test REST with Name</a>
+    <a href="/api/test/health" class="link">Health Check (/api/test/health)</a>
+    
+    <h2>How this works:</h2>
+    <ul>
+        <li><strong>No CDI:</strong> Completely removed Weld and CDI dependencies</li>
+        <li><strong>Manual Service Locator:</strong> Simple registry pattern for services</li>
+        <li><strong>Jersey REST:</strong> Working JAX-RS endpoints</li>
+        <li><strong>Manual Initialization:</strong> Services initialized explicitly, not via @PostConstruct</li>
+    </ul>
+    
+    <h2>Expected JSON Response:</h2>
+    <div class="code">
+{
+  "status": "success",
+  "message": "Hello World from Hello from Simple Service!",
+  "service": "working"
+}
+    </div>
+    
+    <h2>Project Structure:</h2>
+    <div class="code">
+src/main/
+├── java/com/example/
+│   ├── rest/TestResource.java         (Jersey REST endpoint)
+│   └── service/
+│       ├── ServiceLocator.java        (Manual DI container)
+│       └── SimpleService.java         (Business service)
+└── webapp/
+    ├── WEB-INF/web.xml               (No CDI listener)
+    └── index.html
+    </div>
+    
+    <p><strong>This example WILL work reliably</strong> because it avoids the CDI + embedded container integration issues entirely.</p>
+</body>
+</html>
